@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IUMS Domain Trainer — University ERP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15233b;
+  --ink-soft:#33405a;
+  --paper:#eef1f5;
+  --card:#ffffff;
+  --line:#dde3ec;
+  --line-strong:#c4cdda;
+  --teal:#0d7d72;
+  --teal-dark:#0a5f57;
+  --teal-tint:#e3f2f0;
+  --gold:#c6841f;
+  --gold-tint:#fbf0db;
+  --muted:#697587;
+  --muted-soft:#8b95a4;
+  --indigo:#2f3e8c;
+  --indigo-tint:#e9ecfa;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 1px 2px rgba(21,35,59,.06),0 8px 24px -16px rgba(21,35,59,.22);
+  --shadow-lift:0 2px 4px rgba(21,35,59,.08),0 18px 40px -22px rgba(21,35,59,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}
+.mono{font-family:"Space Mono",monospace}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(238,241,245,.86);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.bar{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.glyph{
+  width:38px;height:38px;border-radius:10px;flex:none;
+  background:linear-gradient(150deg,var(--teal),var(--teal-dark));
+  display:grid;place-items:center;color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:18px;
+  box-shadow:0 6px 16px -6px rgba(13,125,114,.6);
+}
+.brand .t1{font-family:"Space Grotesk";font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand .t2{font-size:11.5px;color:var(--muted);font-family:"Space Mono";letter-spacing:.02em;margin-top:-2px}
+nav.tabs{display:flex;gap:4px;background:#e2e7ee;padding:4px;border-radius:11px}
+nav.tabs button{
+  font-family:"Space Grotesk";font-weight:600;font-size:13.5px;color:var(--muted);
+  border:0;background:transparent;padding:8px 15px;border-radius:8px;cursor:pointer;transition:.18s;
+}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.active{background:var(--card);color:var(--teal-dark);box-shadow:var(--shadow)}
+nav.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ---------- Layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* intro strip */
+.hero{
+  background:linear-gradient(135deg,var(--ink),#1f3056);color:#eaf0fa;border-radius:var(--radius);
+  padding:26px 28px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:var(--shadow-lift)
+}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(13,125,114,.55),transparent 70%)}
+.hero .eyebrow{font-family:"Space Mono";font-size:11.5px;letter-spacing:.16em;color:#7fd9cd;text-transform:uppercase}
+.hero h1{font-size:26px;margin:8px 0 8px;letter-spacing:-.02em;position:relative}
+.hero p{margin:0;max-width:640px;color:#c2cee0;font-size:14.5px;position:relative}
+.hero .meta{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap;position:relative}
+.hero .meta div{font-size:12.5px;color:#9fb0c9}
+.hero .meta b{display:block;font-family:"Space Grotesk";font-size:20px;color:#fff}
+
+/* ---------- Learn ---------- */
+.learn-grid{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+.railwrap{position:sticky;top:78px}
+.searchbox{position:relative;margin-bottom:12px}
+.searchbox input{
+  width:100%;padding:9px 12px 9px 32px;border:1px solid var(--line-strong);border-radius:9px;
+  font-family:"Inter";font-size:13px;background:var(--card);color:var(--ink)
+}
+.searchbox input:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.searchbox svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted-soft)}
+.rail{display:flex;flex-direction:column;gap:2px}
+.rail .grouplabel{font-family:"Space Mono";font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-soft);padding:12px 10px 5px}
+.rail a{
+  font-size:13px;color:var(--ink-soft);text-decoration:none;padding:7px 11px;border-radius:8px;
+  display:block;border-left:2px solid transparent;transition:.15s;font-weight:500
+}
+.rail a:hover{background:var(--card);color:var(--teal-dark)}
+.rail a.on{background:var(--teal-tint);color:var(--teal-dark);border-left-color:var(--teal);font-weight:600}
+
+.topic{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:80px
+}
+.topic .kicker{font-family:"Space Mono";font-size:11px;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.topic h3{font-size:20px;margin:5px 0 10px;letter-spacing:-.01em}
+.topic p{margin:0 0 12px;font-size:14.5px;color:var(--ink-soft)}
+.topic ul{margin:0 0 12px;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.topic ul.stack{flex-direction:column;gap:5px}
+.topic ul.stack li{background:none;border:0;padding:2px 0 2px 18px;position:relative;font-size:14px}
+.topic ul.stack li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.topic ul li{
+  background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:4px 11px;font-size:13px;color:var(--ink-soft)
+}
+.callout{
+  background:var(--gold-tint);border:1px solid #eecf95;border-radius:var(--radius-sm);
+  padding:11px 14px;margin:12px 0 0;font-size:13.5px;color:#7a531a;display:flex;gap:9px
+}
+.callout b{font-family:"Space Grotesk"}
+.callout .tag{font-family:"Space Mono";font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--gold);color:#fff;padding:3px 7px;border-radius:5px;height:fit-content;white-space:nowrap}
+.erp{background:var(--indigo-tint);border-color:#c4ccf2;color:#2c3878}
+.erp .tag{background:var(--indigo)}
+
+/* ---------- Diagrams ---------- */
+.dia{margin:14px 0 4px;padding:18px;background:var(--paper);border-radius:var(--radius-sm);border:1px solid var(--line)}
+.dia .caption{font-family:"Space Mono";font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;text-align:center}
+.node{
+  background:var(--card);border:1.5px solid var(--line-strong);border-radius:9px;padding:8px 14px;
+  font-family:"Space Grotesk";font-weight:600;font-size:13.5px;text-align:center;color:var(--ink);
+  box-shadow:0 1px 2px rgba(21,35,59,.05);min-width:0
+}
+.node small{display:block;font-family:"Inter";font-weight:400;font-size:11px;color:var(--muted);margin-top:1px}
+.node.accent{background:var(--teal);border-color:var(--teal);color:#fff}
+.node.accent small{color:#cdeee9}
+.node.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.node.ind{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0}
+.lvl{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.conn{width:2px;height:18px;background:var(--line-strong)}
+.children{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;padding-top:18px}
+.children::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:var(--line-strong)}
+.children .branch{display:flex;flex-direction:column;align-items:center}
+.children .branch .stub{width:2px;height:18px;background:var(--line-strong)}
+/* pipeline (journey) */
+.pipe{display:flex;flex-direction:column;gap:0;align-items:center}
+.pstep{display:flex;align-items:center;gap:12px;width:100%;max-width:340px}
+.pstep .num{font-family:"Space Mono";font-weight:700;font-size:12px;color:var(--teal);width:26px;flex:none;text-align:right}
+.pstep .box{flex:1;background:var(--card);border:1px solid var(--line-strong);border-left:3px solid var(--teal);
+  border-radius:8px;padding:8px 13px;font-family:"Space Grotesk";font-weight:600;font-size:13.5px}
+.parrow{width:2px;height:14px;background:var(--line-strong);margin-left:13px}
+.flow-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.flow-h .node{flex:0 1 auto}
+.flow-h .ar{color:var(--muted-soft);font-size:18px;font-weight:700}
+
+/* ---------- Map ---------- */
+.levels{display:flex;flex-direction:column;gap:16px}
+.level{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.level-head{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none}
+.level-head:hover{background:#f9fafc}
+.level-num{font-family:"Space Grotesk";font-weight:700;font-size:13px;color:#fff;background:var(--ink);
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
+.level-head .lt{flex:1}
+.level-head .lt h3{font-size:16.5px}
+.level-head .lt span{font-size:12.5px;color:var(--muted)}
+.level-head .chev{transition:.25s;color:var(--muted-soft);flex:none}
+.level.open .chev{transform:rotate(90deg)}
+.level-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.level.open .level-body{grid-template-rows:1fr}
+.level-body>div{overflow:hidden}
+.chapters{padding:4px 20px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--paper)}
+.chip .cn{font-family:"Space Mono";font-size:10.5px;color:var(--teal);letter-spacing:.04em}
+.chip .ct{font-family:"Space Grotesk";font-weight:600;font-size:13.5px;margin:2px 0 4px}
+.chip .cd{font-size:11.5px;color:var(--muted);line-height:1.45}
+.phasebar{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.phase{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.phase .pn{font-family:"Space Mono";font-size:11px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.phase h4{font-size:15px;margin:4px 0 6px}
+.phase p{margin:0;font-size:12.5px;color:var(--muted)}
+
+/* ---------- Flashcards ---------- */
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.fc-stat{font-family:"Space Mono";font-size:12.5px;color:var(--muted)}
+.fc-stat b{color:var(--teal-dark);font-size:15px}
+.btn{font-family:"Space Grotesk";font-weight:600;font-size:13px;border:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);padding:8px 15px;border-radius:9px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--teal);color:var(--teal-dark)}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-dark);color:#fff}
+.flashcard{perspective:1600px;margin:0 auto;max-width:560px;height:280px}
+.fcinner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;cursor:pointer}
+.flashcard.flipped .fcinner{transform:rotateY(180deg)}
+.fcface{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px;box-shadow:var(--shadow-lift)}
+.fcfront{background:var(--card);border:1px solid var(--line)}
+.fcfront .lab{font-family:"Space Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-soft);margin-bottom:14px}
+.fcfront .term{font-family:"Space Grotesk";font-weight:700;font-size:27px;color:var(--ink);letter-spacing:-.01em}
+.fcfront .hint{margin-top:18px;font-size:12px;color:var(--muted-soft);font-family:"Space Mono"}
+.fcback{background:linear-gradient(150deg,var(--ink),#243757);color:#eaf0fa;transform:rotateY(180deg)}
+.fcback .lab{font-family:"Space Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7fd9cd;margin-bottom:12px}
+.fcback .def{font-size:15.5px;line-height:1.55;color:#dde6f2}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.fc-mark{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.dot-row{display:flex;gap:5px;justify-content:center;margin-top:16px;flex-wrap:wrap;max-width:560px;margin-left:auto;margin-right:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.dot.seen{background:var(--teal)}
+.dot.now{background:var(--gold);transform:scale(1.35)}
+
+/* ---------- Quiz ---------- */
+.quiz-wrap{max-width:680px;margin:0 auto}
+.q-progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.q-progress div{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-dark));border-radius:99px;transition:width .35s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.qcard .qmeta{font-family:"Space Mono";font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.qcard h3{font-size:19px;margin:8px 0 18px;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;border:1.5px solid var(--line);border-radius:11px;padding:13px 15px;
+  cursor:pointer;transition:.15s;font-size:14.5px;background:var(--card)}
+.opt:hover{border-color:var(--teal);background:#fafcfc}
+.opt .key{font-family:"Space Mono";font-weight:700;font-size:12.5px;color:var(--muted);
+  border:1.5px solid var(--line-strong);border-radius:6px;width:24px;height:24px;display:grid;place-items:center;flex:none;margin-top:1px}
+.opt.correct{border-color:var(--teal);background:var(--teal-tint)}
+.opt.correct .key{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{border-color:#d98a8a;background:#fbeded}
+.opt.wrong .key{background:#c0504d;color:#fff;border-color:#c0504d}
+.opt.lock{cursor:default;pointer-events:none;opacity:.85}
+.opt.lock.correct,.opt.lock.wrong{opacity:1}
+.explain{margin-top:16px;background:var(--paper);border-left:3px solid var(--teal);border-radius:0 9px 9px 0;
+  padding:13px 16px;font-size:13.5px;color:var(--ink-soft);display:none}
+.explain.show{display:block;animation:fade .3s}
+.explain b{font-family:"Space Grotesk";color:var(--teal-dark)}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.score-pill{font-family:"Space Mono";font-size:13px;color:var(--muted)}
+.score-pill b{color:var(--ink);font-size:15px}
+.result{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px 28px;box-shadow:var(--shadow-lift)}
+.result .big{font-family:"Space Grotesk";font-weight:700;font-size:54px;letter-spacing:-.02em;line-height:1}
+.result .pct{color:var(--teal-dark)}
+.result h3{font-size:20px;margin:14px 0 6px}
+.result p{color:var(--muted);margin:0 0 22px;font-size:14px}
+.ring{width:140px;height:140px;margin:0 auto 6px}
+
+footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;text-align:center}
+footer p{font-family:"Space Mono";font-size:11.5px;color:var(--muted-soft)}
+
+@media(max-width:860px){
+  .learn-grid{grid-template-columns:1fr}
+  .railwrap{position:static;margin-bottom:6px}
+  .rail{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .rail .grouplabel{display:none}
+  .rail a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;flex:none}
+  .rail a.on{border-left:0;border-bottom-color:var(--teal)}
+  .hero h1{font-size:22px}
+  nav.tabs{order:3;width:100%;justify-content:space-between}
+  nav.tabs button{flex:1;padding:8px 6px}
+  .brand{margin-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <div class="glyph">U</div>
+      <div>
+        <div class="t1">IUMS Domain Trainer</div>
+        <div class="t2">University ERP · domain primer</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-v="learn" class="active">Learn</button>
+      <button data-v="map">Domain Map</button>
+      <button data-v="cards">Flashcards</button>
+      <button data-v="quiz">Quiz</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ LEARN ============ -->
+  <section class="view active" id="learn">
+    <div class="hero">
+      <div class="eyebrow">Level 0 · Domain Fundamentals</div>
+      <h1>How an Indian university actually works</h1>
+      <p>Everything the ERP touches starts here — who regulates the university, who runs it, how academics are structured, and the journey a student travels from application to alumni. Learn it, flip the cards, then take the quiz.</p>
+      <div class="meta">
+        <div><b id="m-topics">0</b>core concepts</div>
+        <div><b id="m-cards">0</b>flashcards</div>
+        <div><b id="m-q">0</b>quiz questions</div>
+      </div>
+    </div>
+
+    <div class="learn-grid">
+      <div class="railwrap">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+          <input id="search" placeholder="Search concepts…" aria-label="Search concepts">
+        </div>
+        <div class="rail" id="rail"></div>
+      </div>
+      <div id="topics"></div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section class="view" id="map">
+    <div class="hero">
+      <div class="eyebrow">The whole project, one ladder</div>
+      <h1>From domain knowledge to system design</h1>
+      <p>The build is sequenced in six levels. The team first learns how a university operates, then how each business domain works, and only then how to design the ERP. Tap any level to see its chapters.</p>
+    </div>
+    <div class="levels" id="levels"></div>
+    <div class="phasebar" id="phases"></div>
+  </section>
+
+  <!-- ============ FLASHCARDS ============ -->
+  <section class="view" id="cards">
+    <div class="fc-top">
+      <div class="fc-stat">Card <b id="fc-i">1</b> / <span id="fc-n">0</span> &nbsp;·&nbsp; known <b id="fc-known">0</b></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="fc-shuffle">Shuffle</button>
+        <button class="btn" id="fc-reset">Reset</button>
+      </div>
+    </div>
+    <div class="flashcard" id="flashcard">
+      <div class="fcinner">
+        <div class="fcface fcfront">
+          <div class="lab" id="fc-cat">Term</div>
+          <div class="term" id="fc-term"></div>
+          <div class="hint">tap to reveal</div>
+        </div>
+        <div class="fcface fcback">
+          <div class="lab">Definition</div>
+          <div class="def" id="fc-def"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dot-row" id="fc-dots"></div>
+    <div class="fc-nav">
+      <button class="btn" id="fc-prev">‹ Prev</button>
+      <button class="btn primary" id="fc-flip">Flip card</button>
+      <button class="btn" id="fc-next">Next ›</button>
+    </div>
+    <div class="fc-mark">
+      <button class="btn" id="fc-again">Need review</button>
+      <button class="btn" id="fc-got">I know this ✓</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="view" id="quiz">
+    <div class="quiz-wrap">
+      <div class="q-progress"><div id="qbar" style="width:0%"></div></div>
+      <div id="qbody"></div>
+    </div>
+  </section>
+</main>
+
+<footer><p id="foot">Built from the University Domain Understanding &amp; ERP Design Foundation document.</p></footer>
+
+<script>
+/* =================== DATA =================== */
+// Reusable diagram builders
+const D = {
+  govStructure: `<div class="dia"><div class="caption">Governance flow of Indian higher education</div>
+    <div class="tree">
+      <div class="lvl"><div class="node">Government of India</div></div>
+      <div class="conn"></div>
+      <div class="lvl"><div class="node gold">UGC<small>primary regulator</small></div></div>
+      <div class="conn"></div>
+      <div class="lvl"><div class="node accent">University<small>apex academic authority</small></div></div>
+      <div class="children">
+        <div class="branch"><div class="stub"></div><div class="node">UTD</div></div>
+        <div class="branch"><div class="stub"></div><div class="node">Affiliated Colleges</div></div>
+        <div class="branch"><div class="stub"></div><div class="node">Constituent Colleges</div></div>
+      </div>
+    </div></div>`,
+  academicHierarchy: `<div class="dia"><div class="caption">The academic hierarchy — every academic module follows this</div>
+    <div class="tree">
+      <div class="lvl"><div class="node accent">University</div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">Faculty<small>e.g. Faculty of Science</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">Department<small>e.g. Physics</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">Program<small>e.g. B.Tech / MBA</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">Semester</div></div><div class="conn"></div>
+      <div class="lvl"><div class="node gold">Course / Subject<small>smallest academic unit</small></div></div>
+    </div></div>`,
+  govHierarchy: `<div class="dia"><div class="caption">University governance hierarchy</div>
+    <div class="tree">
+      <div class="lvl"><div class="node">Chancellor<small>ceremonial head</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node accent">Vice Chancellor<small>chief executive</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">Registrar<small>chief operational authority</small></div></div>
+      <div class="children">
+        <div class="branch"><div class="stub"></div><div class="node">Academic</div></div>
+        <div class="branch"><div class="stub"></div><div class="node">Finance</div></div>
+        <div class="branch"><div class="stub"></div><div class="node">Examination</div></div>
+      </div>
+    </div></div>`,
+  studentJourney: `<div class="dia"><div class="caption">The student journey — drives ~70% of the ERP</div>
+    <div class="pipe">
+      ${['Application','Admission','Enrollment','Semester Registration','Attendance','Internal Assessment','Examination','Result','Degree','Alumni']
+        .map((s,i)=>`<div class="pstep"><div class="num">${String(i+1).padStart(2,'0')}</div><div class="box">${s}</div></div>${i<9?'<div class="parrow"></div>':''}`).join('')}
+    </div></div>`,
+  approvalChain: `<div class="dia"><div class="caption">Typical approval chain — workflows stop at different levels</div>
+    <div class="flow-h">
+      <div class="node">Faculty</div><span class="ar">→</span>
+      <div class="node">HOD<small>leave approval</small></div><span class="ar">→</span>
+      <div class="node">Dean<small>course revision</small></div><span class="ar">→</span>
+      <div class="node">Registrar<small>degree approval</small></div><span class="ar">→</span>
+      <div class="node accent">VC<small>new program</small></div>
+    </div></div>`,
+  rbac: `<div class="dia"><div class="caption">ERP role hierarchy (RBAC)</div>
+    <div class="tree">
+      <div class="lvl">
+        <div class="node ind">University level<small>Super Admin · VC · Registrar · COE · Finance Officer</small></div>
+      </div><div class="conn"></div>
+      <div class="lvl"><div class="node">Faculty level<small>Dean</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">Department level<small>HOD · Faculty</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">College level<small>College Admin</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">Student level<small>Student</small></div></div><div class="conn"></div>
+      <div class="lvl"><div class="node">External<small>Applicant · Parent · Alumni</small></div></div>
+    </div></div>`
+};
+
+const TOPICS = [
+ {g:"Ecosystem", id:"university", kicker:"Core concept 01", title:"What is a University?",
+  body:`<p>A university is a higher-education institution and the <b>apex academic authority</b> — empowered to teach, examine, award degrees, conduct research, and affiliate colleges.</p>
+  <ul><li>Conduct teaching</li><li>Conduct examinations</li><li>Award degrees</li><li>Conduct research</li><li>Affiliate colleges</li></ul>
+  <p style="margin:0;color:var(--muted);font-size:13px">Examples: Devi Ahilya Vishwavidyalaya (DAVV), Barkatullah University, University of Delhi.</p>`},
+
+ {g:"Ecosystem", id:"govstruct", kicker:"Core concept 02", title:"Governing structure of Indian higher education",
+  body:`<p>The university sits inside a chain of authority. The Government of India sets policy, the UGC regulates, and the university governs its own teaching departments and colleges.</p>${D.govStructure}`},
+
+ {g:"Ecosystem", id:"regulators", kicker:"Core concept 03–04", title:"The regulators — UGC, AICTE, NAAC, NIRF",
+  body:`<p>Four external bodies shape what the ERP must support and report. Know who does what.</p>
+  <ul class="stack">
+    <li><b>UGC</b> — University Grants Commission. Primary regulator: recognition, degree approval, credit systems, academic standards, NEP. Affects credits, curriculum, degree formats, calendars, progression.</li>
+    <li><b>AICTE</b> — All India Council for Technical Education. Regulates technical programs (Engineering, MBA, MCA, Polytechnic). Controls approved intake, programs, faculty–student ratio, infrastructure.</li>
+    <li><b>NAAC</b> — accreditation body grading academic quality, research, governance, infrastructure. Many reports must come out of the ERP.</li>
+    <li><b>NIRF</b> — national ranking framework measuring teaching, research, placements, graduation outcomes. Drives reporting &amp; analytics.</li>
+  </ul>
+  <div class="callout"><span class="tag">Exam tip</span><div>Seats (e.g. B.Tech intake) <b>cannot be increased without AICTE approval</b> — so the ERP must track AICTE-approved intake, programs, and compliance reports.</div></div>`},
+
+ {g:"Ecosystem", id:"unitypes", kicker:"Core concept 05–07", title:"Types of university",
+  body:`<p>Four ways a university comes into existence — this changes how it operates and what the ERP must model.</p>
+  <ul class="stack">
+    <li><b>State University</b> — created by a State Government Act. Can examine, award degrees, affiliate colleges. e.g. DAVV, BU Bhopal, RGPV.</li>
+    <li><b>Central University</b> — created by Parliament. Usually fewer affiliated colleges; most colleges are internal. e.g. University of Delhi, JNU.</li>
+    <li><b>Deemed University</b> — an institution <i>granted</i> university status; generally operates independently. e.g. Manipal (MAHE), Symbiosis.</li>
+  </ul>
+  <div class="callout erp"><span class="tag">ERP impact</span><div>State universities carry the heaviest <b>affiliation</b> workload — affiliation management becomes a major module.</div></div>`},
+
+ {g:"Ecosystem", id:"colleges", kicker:"Core concept 08–10", title:"College types & UTD",
+  body:`<p>The single most important distinction in a state university: who teaches vs who examines.</p>
+  <ul class="stack">
+    <li><b>Affiliated College</b> — independent college that <i>teaches</i> students. The <b>university</b> conducts exams, declares results, and awards degrees. (Most important concept.)</li>
+    <li><b>Constituent College</b> — owned and operated by the university itself; not independent. University controls staff, finance, admissions, operations.</li>
+    <li><b>UTD — University Teaching Department</b> — departments run directly by the university (e.g. DAVV's School of Computer Science, IMS, IIPS, School of Economics). <b>Not</b> affiliated colleges.</li>
+  </ul>
+  <div class="callout erp"><span class="tag">ERP impact</span><div>UTD students and affiliated-college students follow <b>different workflows</b> — a recurring theme across modules.</div></div>`},
+
+ {g:"Ecosystem", id:"acadhier", kicker:"Core concept 11–14", title:"Faculty → Department → Program → Course",
+  body:`<p>The academic backbone. A <b>Faculty</b> is a broad division (Science, Commerce, Engineering, Arts, Law). A <b>Department</b> manages one discipline (Physics, CS, Mechanical). A <b>Program</b> is the degree offered (B.Tech, MBA). A <b>Course</b> is a subject/paper within it.</p>
+  <p style="margin:0 0 4px;color:var(--muted);font-size:13px"><b>Watch out:</b> under NEP, "Course" = a subject/paper, not the whole degree. MBA is a <i>program</i>; Marketing &amp; Finance are its <i>courses</i>.</p>${D.academicHierarchy}`},
+
+ {g:"Ecosystem", id:"reforms", kicker:"Core concept 15–17", title:"CBCS · NEP · ABC",
+  body:`<p>The reform stack every new university management system must be built around.</p>
+  <ul class="stack">
+    <li><b>CBCS</b> — Choice Based Credit System. Students pick subjects, so the ERP must support electives, open electives, minor and major.</li>
+    <li><b>NEP 2020</b> — National Education Policy, the most important academic reform. Introduces ABC, Multiple Entry/Exit, Major–Minor, multidisciplinary education, credit transfer. Every new system must be NEP-compliant.</li>
+    <li><b>ABC</b> — Academic Bank of Credits. Students accumulate credits that transfer across institutions; the ERP must integrate with ABC.</li>
+  </ul>`},
+
+ {g:"Ecosystem", id:"stakeholders", kicker:"Core concept 18", title:"Main stakeholders",
+  body:`<p>Who the system serves — grouped by the role they play.</p>
+  <ul class="stack">
+    <li><b>Academic:</b> Vice Chancellor, Registrar, Controller of Examination, Dean, HOD, Faculty.</li>
+    <li><b>Administrative:</b> Finance Officer, HR Officer, Hostel Warden, Librarian.</li>
+    <li><b>External:</b> UGC, AICTE, NAAC, NIRF, State Government.</li>
+    <li><b>End users:</b> Student, Parent, Alumni.</li>
+  </ul>`},
+
+ {g:"Ecosystem", id:"revenue", kicker:"Core concept 19", title:"Revenue sources",
+  body:`<p>The Finance module revolves around how a university earns:</p>
+  <ul><li>Admission Fees</li><li>Tuition Fees</li><li>Exam Fees</li><li>Hostel Fees</li><li>Affiliation Fees</li><li>Research Grants</li></ul>`},
+
+ {g:"Ecosystem", id:"journey", kicker:"Core concept 20", title:"The complete student journey",
+  body:`<p>One flow from application to alumni. This single lifecycle drives roughly <b>70% of the ERP</b> — internalise it.</p>${D.studentJourney}`},
+
+ {g:"Governance & Roles", id:"ecosystem", kicker:"Chapter 2 · overview", title:"University ecosystem overview",
+  body:`<p>A university is not a single institution — it's an ecosystem. Regulatory bodies sit above the university, which in turn supports UTDs, constituent colleges, and affiliated colleges, each carrying students, faculty, and staff. The ERP must support all of these <b>simultaneously</b>.</p>
+  <div class="callout"><span class="tag">Why it matters</span><div>Without the hierarchy, you cannot correctly design <b>role-based access control (RBAC)</b>, workflows, or approvals.</div></div>`},
+
+ {g:"Governance & Roles", id:"governance", kicker:"Chapter 2 · structure", title:"Two governance structures",
+  body:`<p>Every university splits into two parallel structures:</p>
+  <ul class="stack">
+    <li><b>Academic governance</b> — courses, curriculum, examinations, research.</li>
+    <li><b>Administrative governance</b> — finance, HR, infrastructure, legal matters.</li>
+  </ul>${D.govHierarchy}`},
+
+ {g:"Governance & Roles", id:"roles-top", kicker:"Chapter 2 · roles", title:"Leadership roles & ERP access",
+  body:`<p>Each role maps to specific ERP responsibilities and access. The pattern: leaders <i>consume</i> information; operational roles <i>enter</i> it.</p>
+  <ul class="stack">
+    <li><b>Chancellor</b> — highest ceremonial authority (Governor for state, Founder/Trustee for private). Appointment approvals, convocation, statutory approvals. <i>Minimal ERP use; usually no login.</i></li>
+    <li><b>Vice Chancellor (VC)</b> — chief executive. Academic leadership, strategy, major approvals. VC <b>dashboard</b>: admissions, student strength, results, revenue, NAAC KPIs. Consumes, rarely enters data.</li>
+    <li><b>Registrar</b> — most important operational authority. Administration, records, official notifications. Holds user management, academic/affiliation/certificate approvals. <b>Many workflows terminate here.</b></li>
+    <li><b>Controller of Examination (COE)</b> — head of exams. Scheduling, admit cards, evaluation, results. ERP: exam creation, center &amp; examiner allocation, result publication.</li>
+    <li><b>Finance Officer</b> — fee collection, budget, payments, audit. ERP: fee module, accounting, scholarship tracking, financial reports.</li>
+  </ul>`},
+
+ {g:"Governance & Roles", id:"roles-dept", kicker:"Chapter 2 · roles", title:"Faculty-level & department roles",
+  body:`<ul class="stack">
+    <li><b>Dean</b> — academic head of a Faculty; supervises its departments. Sits between University and Department.</li>
+    <li><b>HOD (Head of Department)</b> — academic + administrative head of one department. Faculty management, timetable approval, attendance monitoring, internal assessment. ERP: department dashboard, faculty &amp; student monitoring.</li>
+    <li><b>Faculty members</b> — teachers/professors. Attendance, internal marks, study material, mentoring. ERP: faculty portal — attendance, assessment, course content.</li>
+    <li><b>Administrative staff</b> — admissions, exam/finance/student-services support. Role-specific operations.</li>
+  </ul>`},
+
+ {g:"Governance & Roles", id:"campus", kicker:"Chapter 2 · structure", title:"Multi-campus & college types",
+  body:`<p>Many universities run multiple campuses, so the ERP must scope admissions, fees, timetables, and reports <b>campus-wise</b>. The three delivery structures recap:</p>
+  <ul class="stack">
+    <li><b>UTD</b> — departments operated directly by the university.</li>
+    <li><b>Constituent college</b> — owned &amp; controlled by the university (staff, finance, admissions, operations).</li>
+    <li><b>Affiliated college</b> — largest category in state universities; teaches, while the university examines, declares results, and awards degrees.</li>
+  </ul>`},
+
+ {g:"Governance & Roles", id:"approvals", kicker:"Chapter 2 · workflows", title:"Approval hierarchy",
+  body:`<p>A request climbs the chain only as far as its rules require — different workflows stop at different levels.</p>${D.approvalChain}
+  <p style="margin:10px 0 0;color:var(--muted);font-size:13px">The student also passes through a <b>governance journey</b>: Admission Cell → Department → Faculty → Examination Department → Registrar → Degree Section, each stage creating ERP workflows.</p>`},
+
+ {g:"Governance & Roles", id:"erproles", kicker:"Chapter 2 · RBAC", title:"ERP role hierarchy (RBAC)",
+  body:`<p>The access model the ERP must implement, from super admin down to external users.</p>${D.rbac}`}
+];
+
+const CARDS = [
+ ["UGC","Ecosystem","University Grants Commission — the primary regulator of universities. Handles recognition, degree approval, regulations, funding and academic standards."],
+ ["AICTE","Ecosystem","All India Council for Technical Education — regulates technical programs (Engineering, MBA, MCA, Polytechnic). Seats can't increase without its approval."],
+ ["NAAC","Ecosystem","Accreditation body that grades academic quality, research, governance and infrastructure. Drives many ERP reports."],
+ ["NIRF","Ecosystem","National Institutional Ranking Framework — ranks institutions on teaching, research, placements and graduation outcomes."],
+ ["State University","Ecosystem","Created by a State Government Act. Can examine, award degrees and affiliate colleges. e.g. DAVV, BU Bhopal, RGPV."],
+ ["Central University","Ecosystem","Created by Parliament; usually fewer affiliated colleges with most colleges internal. e.g. University of Delhi, JNU."],
+ ["Deemed University","Ecosystem","An institution granted university status that generally operates independently. e.g. Manipal (MAHE), Symbiosis."],
+ ["Affiliated College","Ecosystem","An independent college that teaches students, while the university conducts exams, declares results and awards degrees."],
+ ["Constituent College","Ecosystem","A college owned and operated by the university itself — not independent."],
+ ["UTD","Ecosystem","University Teaching Department — a department run directly by the university (e.g. DAVV's School of CS, IMS, IIPS). Not an affiliated college."],
+ ["Faculty","Academics","A broad academic division such as Science, Commerce, Engineering, Arts or Law. Contains many departments."],
+ ["Department","Academics","An academic unit under a Faculty that manages one discipline, e.g. Physics, Chemistry, Computer Science."],
+ ["Program","Academics","The degree being offered — B.Tech, MBA, B.Com, M.Sc. Contains multiple semesters, subjects and a credit structure."],
+ ["Course","Academics","Under NEP, a course = a subject/paper within a program (e.g. Marketing inside MBA). Not the whole degree."],
+ ["Semester","Academics","An academic period (Semester 1, 2, 3…). Most university processes revolve around the semester."],
+ ["Subject","Academics","The smallest academic unit. Attendance, exams and marks are all tracked subject-wise."],
+ ["CBCS","Reforms","Choice Based Credit System — students choose subjects, so the ERP must support electives, open electives, minor and major."],
+ ["NEP 2020","Reforms","National Education Policy — the key reform. Introduces ABC, Multiple Entry/Exit, Major–Minor, multidisciplinary education and credit transfer."],
+ ["ABC","Reforms","Academic Bank of Credits — students accumulate credits that can transfer across institutions. The ERP must integrate with it."],
+ ["Chancellor","Roles","Highest ceremonial authority (Governor for state, Founder/Trustee for private). Minimal ERP use; usually no login."],
+ ["Vice Chancellor","Roles","Chief executive of the university. Academic leadership, strategy and major approvals. Mostly consumes dashboard information."],
+ ["Registrar","Roles","Most important operational authority — administration, records, notifications. Many workflows terminate at the Registrar."],
+ ["COE","Roles","Controller of Examination — head of the exam department. Scheduling, admit cards, evaluation and results."],
+ ["Finance Officer","Roles","Responsible for fee collection, budget, payments and audit. Owns the fee, accounting and scholarship areas of the ERP."],
+ ["Dean","Roles","Academic head of a Faculty who supervises its departments. Sits between University and Department."],
+ ["HOD","Roles","Head of Department — academic and administrative head of one department. Timetable approval, attendance, internal assessment."],
+ ["Affiliation","Governance","The relationship in which the university examines and certifies students taught by an independent college — a major ERP module."],
+ ["RBAC","System","Role-Based Access Control — access driven by the university hierarchy (University → Faculty → Department → College → Student → External)."],
+ ["Student Journey","Lifecycle","Application → Admission → Enrollment → Registration → Attendance → Assessment → Exam → Result → Degree → Alumni. Drives ~70% of the ERP."],
+ ["Approval Chain","Workflows","Faculty → HOD → Dean → Registrar → VC. Different requests stop at different levels (leave at HOD, new program at VC)."]
+];
+
+const QUIZ = [
+ {q:"Which body is the primary regulator of universities in India?",o:["AICTE","UGC","NAAC","NIRF"],a:1,e:"UGC (University Grants Commission) is the primary regulator — recognition, degree approval, regulations and academic standards. AICTE only covers technical education."},
+ {q:"A college that teaches students while the university conducts exams and awards degrees is a…",o:["Constituent college","UTD","Affiliated college","Deemed university"],a:2,e:"That's an affiliated college — the most important concept in a state university. The college teaches; the university examines, declares results and awards the degree."},
+ {q:"What does UTD stand for?",o:["University Technical Division","Under-Taking Department","University Teaching Department","Unit of Training & Development"],a:2,e:"UTD = University Teaching Department — a department run directly by the university (e.g. DAVV's School of Computer Science), not an affiliated college."},
+ {q:"Under NEP, the word 'Course' refers to…",o:["The whole degree program","A subject / paper","A semester","A faculty"],a:1,e:"Under NEP a Course = a subject/paper inside a program. MBA is the program; Marketing and Finance are its courses."},
+ {q:"Which university type is created by an Act of Parliament?",o:["State University","Central University","Deemed University","Private University"],a:1,e:"Central universities are created by Parliament (e.g. University of Delhi, JNU). State universities are created by a State Government Act."},
+ {q:"AICTE approval is specifically required to…",o:["Publish results","Increase technical program seats/intake","Award degrees","Appoint the VC"],a:1,e:"Seats such as B.Tech intake cannot be increased without AICTE approval, so the ERP must track AICTE-approved intake and programs."},
+ {q:"What is the correct academic hierarchy, top to bottom?",o:["University → Department → Faculty → Course","Faculty → University → Program → Course","University → Faculty → Department → Program → Course","Program → Faculty → University → Course"],a:2,e:"University → Faculty → Department → Program → Semester → Course/Subject. Every academic module follows this hierarchy."},
+ {q:"Which reform introduced the Academic Bank of Credits, Multiple Entry/Exit and Major–Minor?",o:["CBCS","NEP 2020","NAAC","AISHE"],a:1,e:"NEP 2020 introduced ABC, Multiple Entry/Exit, Major–Minor, multidisciplinary education and credit transfer. Every new system must be NEP-compliant."},
+ {q:"ABC (Academic Bank of Credits) primarily enables…",o:["Fee collection","Credit accumulation & transfer across institutions","Faculty recruitment","Exam scheduling"],a:1,e:"ABC lets students accumulate credits that can be transferred across institutions; the ERP must integrate with it."},
+ {q:"Which role is described as the 'most important operational authority', where many workflows terminate?",o:["Vice Chancellor","Chancellor","Registrar","Dean"],a:2,e:"The Registrar handles administration, records and notifications, and holds user management plus academic/affiliation/certificate approvals. Many workflows end here."},
+ {q:"The Chancellor's typical ERP usage is…",o:["Daily data entry","Minimal — usually no login required","Result publication","Fee approvals"],a:1,e:"The Chancellor is the highest ceremonial authority (Governor/Founder). ERP impact is minimal and usually requires no login."},
+ {q:"Who is the academic head of a Faculty, supervising its departments?",o:["HOD","Dean","COE","Registrar"],a:1,e:"The Dean is the academic head of a Faculty and supervises the departments within it, sitting between University and Department."},
+ {q:"The Controller of Examination (COE) is responsible for…",o:["Payroll","Hostel allocation","Exam scheduling, admit cards, evaluation & results","Affiliation renewal"],a:2,e:"The COE heads the exam department: scheduling, admit cards, evaluation, results — plus center and examiner allocation in the ERP."},
+ {q:"Roughly what share of the ERP is driven by the student journey?",o:["About 20%","About 40%","About 70%","About 90%"],a:2,e:"The single application-to-alumni flow drives roughly 70% of the ERP — which is why it's worth memorising in order."},
+ {q:"What is the correct order of the student journey?",o:["Admission → Application → Result → Degree","Application → Admission → Enrollment → Registration → … → Degree → Alumni","Enrollment → Application → Exam → Admission","Registration → Admission → Application → Alumni"],a:1,e:"Application → Admission → Enrollment → Semester Registration → Attendance → Internal Assessment → Examination → Result → Degree → Alumni."},
+ {q:"CBCS requires the ERP to support…",o:["Only core subjects","Electives, open electives, minor and major","Single fixed curriculum","Faculty-only access"],a:1,e:"Choice Based Credit System lets students choose subjects, so the ERP must support electives, open electives, minor and major."},
+ {q:"In the approval chain, a brand-new program is typically approved by…",o:["HOD","Dean","Registrar","Vice Chancellor"],a:3,e:"Different requests stop at different levels: leave → HOD, course revision → Dean, degree → Registrar, and a new program → VC."},
+ {q:"Which group does the affiliation module weigh on most heavily?",o:["Central universities","Deemed universities","State universities","Private institutes"],a:2,e:"Affiliated colleges are the largest category in state universities, so affiliation management becomes a major module there."},
+ {q:"Why must the hierarchy be understood before building the ERP?",o:["To choose a database vendor","To design RBAC, workflows and approvals correctly","To set the fee amounts","To pick a UI colour scheme"],a:1,e:"Without the hierarchy you cannot correctly design role-based access control (RBAC), workflows or approvals."},
+ {q:"In the ERP role hierarchy, which roles sit at the University level?",o:["Dean and HOD","College Admin only","Super Admin, VC, Registrar, COE, Finance Officer","Student and Parent"],a:2,e:"University level holds Super Admin, VC, Registrar, COE and Finance Officer. Dean is Faculty level; HOD and Faculty are Department level."}
+];
+
+const MAP = [
+ {n:"0",t:"University Domain Fundamentals",s:"The base layer — how a university exists and is governed",ch:[
+   ["Ch 1","Higher Education Ecosystem","Universities, regulators, NEP, ABC, college types"],
+   ["Ch 2","Organizational Structure & Governance","Roles, hierarchy, UTD vs colleges, approvals, RBAC"]]},
+ {n:"1",t:"University Domain Foundation",s:"For PMs, BAs, devs, architects, QA & management",ch:[
+   ["Ch 1","Higher Education Ecosystem","Types of universities, UGC/AICTE/NAAC/NIRF, NEP, ABC"],
+   ["Ch 2","Structure & Governance","Chancellor → VC → Registrar, Dean, HOD, colleges"],
+   ["Ch 3","Student & Academic Lifecycle","Applicant → admission → … → degree → alumni"]]},
+ {n:"2",t:"University Business Domains",s:"The actual business operations",ch:[
+   ["Ch 4","Admission Management","Types, cycles, seat matrix, reservation, counselling, merit"],
+   ["Ch 5","Student Information","Master, profile, documents, migration, transfer, alumni"],
+   ["Ch 6","Academic Management","Calendar, curriculum, CBCS, NEP, electives, credits"],
+   ["Ch 7","Timetable & Attendance","Planning, allocation, short attendance, biometric"],
+   ["Ch 8","Examination Management","Forms, admit cards, centers, seating, evaluation"],
+   ["Ch 9","Result & Grading","Marks entry, moderation, SGPA/CGPA, revaluation, backlogs"],
+   ["Ch 10","Degree & Certification","Eligibility, transcript, provisional degree, convocation"]]},
+ {n:"3",t:"University Supporting Domains",s:"Support around the core academic operations",ch:[
+   ["Ch 11","Finance & Fee","Fee heads, structures, scholarships, refunds, reporting"],
+   ["Ch 12","Human Resources","Employee lifecycle, recruitment, leave, payroll, retirement"],
+   ["Ch 13","Research & Innovation","Projects, publications, patents, grants, PhD management"],
+   ["Ch 14","Hostel Management","Allocation, rooms, fees, visitor management"],
+   ["Ch 15","Library Management","Inventory, issue/return, fines, digital library"],
+   ["Ch 16","Placement & Career","Companies, placements, internships, statistics"],
+   ["Ch 17","Alumni Management","Directory, events, donations, engagement"],
+   ["Ch 18","Grievance Management","Student/employee grievances, escalation, resolution"]]},
+ {n:"4",t:"Ecosystem & Governance Domains",s:"Critical for state universities (DAVV, BU, RGPV…)",ch:[
+   ["Ch 19","Affiliation Management","Registration, process, inspection, compliance, renewal"],
+   ["Ch 20","Accreditation & Compliance","NAAC, NBA, NIRF, AISHE, UGC & AICTE compliance"],
+   ["Ch 21","Scholarship & Welfare","Govt, post-matric, minority scholarships, fee waivers"],
+   ["Ch 22","Regulatory Reporting","UGC, AISHE, NAAC, NIRF and government reports"],
+   ["Ch 23","Analytics & Decision Support","VC & Registrar dashboards, academic/financial analytics"],
+   ["Ch 24","Integrations Ecosystem","ABC, DigiLocker, NAD, payments, SMS, email, Aadhaar"]]},
+ {n:"5",t:"IUMS Design Foundation",s:"Only after the above — for the tech team",ch:[
+   ["Ch 25","Functional Architecture","Module map, dependencies, user journeys"],
+   ["Ch 26","Master Data Architecture","Academic, organizational, exam & finance masters"],
+   ["Ch 27","Roles & Access Control","RBAC, hierarchies, approval chains"],
+   ["Ch 28","Workflow & Approval Engine","Workflow design, escalation rules, approval matrices"],
+   ["Ch 29","Domain Driven Design","Bounded contexts, entities, aggregates, events, state machines"],
+   ["Ch 30","Data & Integration Architecture","DB principles, APIs, event flows, audit trails"]]}
+];
+
+const PHASES = [
+ ["Phase 1","Domain Understanding","Chapters 1–10 — learn how a university operates"],
+ ["Phase 2","University Operations","Chapters 11–24 — learn how the business domains work"],
+ ["Phase 3","System Design","Chapters 25–30 — design and develop the ERP"]
+];
+
+/* =================== RENDER: LEARN =================== */
+const topicsEl = document.getElementById('topics');
+const railEl = document.getElementById('rail');
+let lastGroup = null;
+TOPICS.forEach(t=>{
+  if(t.g!==lastGroup){
+    const gl=document.createElement('div');gl.className='grouplabel';gl.textContent=t.g;railEl.appendChild(gl);
+    lastGroup=t.g;
+  }
+  const a=document.createElement('a');a.href='#t-'+t.id;a.textContent=t.title;a.dataset.id=t.id;
+  a.addEventListener('click',()=>{});railEl.appendChild(a);
+
+  const sec=document.createElement('article');sec.className='topic';sec.id='t-'+t.id;
+  sec.dataset.search=(t.title+' '+t.body).toLowerCase();
+  sec.innerHTML=`<div class="kicker">${t.kicker}</div><h3>${t.title}</h3>${t.body}`;
+  topicsEl.appendChild(sec);
+});
+
+// search filter
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  document.querySelectorAll('.topic').forEach(el=>{
+    el.style.display=(!q||el.dataset.search.includes(q))?'':'none';
+  });
+});
+
+// scroll spy for rail
+const railLinks=[...railEl.querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id.replace('t-','');
+      railLinks.forEach(l=>l.classList.toggle('on',l.dataset.id===id));
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.topic').forEach(el=>spy.observe(el));
+
+/* =================== RENDER: MAP =================== */
+const levelsEl=document.getElementById('levels');
+MAP.forEach((L,i)=>{
+  const d=document.createElement('div');d.className='level'+(i===0?' open':'');
+  d.innerHTML=`<div class="level-head">
+      <div class="level-num">L${L.n}</div>
+      <div class="lt"><h3>${L.t}</h3><span>${L.s}</span></div>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>
+    </div>
+    <div class="level-body"><div><div class="chapters">
+      ${L.ch.map(c=>`<div class="chip"><div class="cn">${c[0]}</div><div class="ct">${c[1]}</div><div class="cd">${c[2]}</div></div>`).join('')}
+    </div></div></div>`;
+  d.querySelector('.level-head').addEventListener('click',()=>d.classList.toggle('open'));
+  levelsEl.appendChild(d);
+});
+document.getElementById('phases').innerHTML=PHASES.map(p=>
+  `<div class="phase"><div class="pn">${p[0]}</div><h4>${p[1]}</h4><p>${p[2]}</p></div>`).join('');
+
+/* =================== RENDER: FLASHCARDS =================== */
+let order=CARDS.map((_,i)=>i), pos=0, known=new Set(), seen=new Set();
+const fc=document.getElementById('flashcard');
+const elTerm=document.getElementById('fc-term'),elDef=document.getElementById('fc-def'),elCat=document.getElementById('fc-cat');
+const elI=document.getElementById('fc-i'),elN=document.getElementById('fc-n'),elKnown=document.getElementById('fc-known');
+const dots=document.getElementById('fc-dots');
+elN.textContent=CARDS.length;
+CARDS.forEach((_,i)=>{const s=document.createElement('span');s.className='dot';dots.appendChild(s);});
+function renderCard(){
+  const idx=order[pos];const c=CARDS[idx];
+  fc.classList.remove('flipped');
+  // wait for flip-back before swapping text if currently flipped
+  setTimeout(()=>{elTerm.textContent=c[0];elDef.textContent=c[2];elCat.textContent=c[1];},0);
+  elI.textContent=pos+1;
+  seen.add(idx);
+  elKnown.textContent=known.size;
+  [...dots.children].forEach((d,i)=>{
+    d.className='dot'+(seen.has(order[i])?' seen':'')+(i===pos?' now':'');
+    if(known.has(order[i]))d.style.background='var(--gold)';else d.style.removeProperty('background');
+  });
+}
+fc.addEventListener('click',()=>fc.classList.toggle('flipped'));
+document.getElementById('fc-flip').addEventListener('click',()=>fc.classList.toggle('flipped'));
+document.getElementById('fc-next').addEventListener('click',()=>{pos=(pos+1)%CARDS.length;renderCard();});
+document.getElementById('fc-prev').addEventListener('click',()=>{pos=(pos-1+CARDS.length)%CARDS.length;renderCard();});
+document.getElementById('fc-got').addEventListener('click',()=>{known.add(order[pos]);if(pos<CARDS.length-1){pos++;}renderCard();});
+document.getElementById('fc-again').addEventListener('click',()=>{known.delete(order[pos]);if(pos<CARDS.length-1){pos++;}renderCard();});
+document.getElementById('fc-shuffle').addEventListener('click',()=>{
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  pos=0;renderCard();
+});
+document.getElementById('fc-reset').addEventListener('click',()=>{
+  order=CARDS.map((_,i)=>i);pos=0;known.clear();seen.clear();renderCard();
+});
+renderCard();
+
+/* =================== RENDER: QUIZ =================== */
+let qi=0, qscore=0, qanswered=false;
+const qbody=document.getElementById('qbody'),qbar=document.getElementById('qbar');
+function renderQuiz(){
+  qanswered=false;
+  qbar.style.width=((qi)/QUIZ.length*100)+'%';
+  const Q=QUIZ[qi];
+  qbody.innerHTML=`<div class="qcard">
+    <div class="qmeta">Question ${qi+1} of ${QUIZ.length}</div>
+    <h3>${Q.q}</h3>
+    <div class="opts">${Q.o.map((o,i)=>`<div class="opt" data-i="${i}"><span class="key">${'ABCD'[i]}</span><span>${o}</span></div>`).join('')}</div>
+    <div class="explain" id="exp"><b>Why:</b> ${Q.e}</div>
+    <div class="q-foot">
+      <span class="score-pill">Score <b>${qscore}</b> / ${QUIZ.length}</span>
+      <button class="btn primary" id="qnext" style="display:none">${qi<QUIZ.length-1?'Next question ›':'See results ›'}</button>
+    </div>
+  </div>`;
+  const opts=[...qbody.querySelectorAll('.opt')];
+  opts.forEach(opt=>opt.addEventListener('click',()=>{
+    if(qanswered)return;qanswered=true;
+    const chosen=+opt.dataset.i;
+    opts.forEach(o=>{
+      o.classList.add('lock');
+      const oi=+o.dataset.i;
+      if(oi===Q.a)o.classList.add('correct');
+      else if(oi===chosen)o.classList.add('wrong');
+    });
+    if(chosen===Q.a)qscore++;
+    document.getElementById('exp').classList.add('show');
+    document.getElementById('qnext').style.display='';
+    qbody.querySelector('.score-pill').innerHTML=`Score <b>${qscore}</b> / ${QUIZ.length}`;
+  }));
+  const nb=document.getElementById('qnext');
+  nb.addEventListener('click',()=>{
+    if(qi<QUIZ.length-1){qi++;renderQuiz();window.scrollTo({top:0,behavior:'smooth'});}
+    else renderResult();
+  });
+}
+function renderResult(){
+  qbar.style.width='100%';
+  const pct=Math.round(qscore/QUIZ.length*100);
+  const msg = pct>=85?"Test-ready. You've got the domain cold."
+            : pct>=60?"Solid base — revisit the cards you missed and re-run it."
+            : "Worth another pass through Learn before the test.";
+  const r=20,c=2*Math.PI*r,off=c*(1-pct/100);
+  qbody.innerHTML=`<div class="result">
+    <svg class="ring" viewBox="0 0 50 50">
+      <circle cx="25" cy="25" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/>
+      <circle cx="25" cy="25" r="${r}" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 25 25)"/>
+    </svg>
+    <div class="big pct">${pct}%</div>
+    <h3>${qscore} / ${QUIZ.length} correct</h3>
+    <p>${msg}</p>
+    <button class="btn primary" id="qretry">Retake quiz</button>
+  </div>`;
+  document.getElementById('qretry').addEventListener('click',()=>{qi=0;qscore=0;renderQuiz();window.scrollTo({top:0,behavior:'smooth'});});
+}
+renderQuiz();
+
+/* =================== TABS =================== */
+const tabBtns=[...document.querySelectorAll('#tabs button')];
+tabBtns.forEach(b=>b.addEventListener('click',()=>{
+  tabBtns.forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+/* meta counters */
+document.getElementById('m-topics').textContent=TOPICS.length;
+document.getElementById('m-cards').textContent=CARDS.length;
+document.getElementById('m-q').textContent=QUIZ.length;
+</script>
+</body>
+</html>
